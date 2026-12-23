@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>SargonStats - Oyun Lobisi</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --text-dark: #2c2a29;
+            --text-muted: #5c5957;
+            --primary: #bb86fc;
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Segoe UI', Roboto, Helvetica, sans-serif; 
+            user-select: none; 
+            -webkit-tap-highlight-color: transparent; 
+        }
+
+        body { 
+            background-image: url('3.jpg'); /* O meşhur altın damarlı arka plan */
+            background-size: cover; 
+            background-position: center; 
+            background-attachment: fixed;
+            color: var(--text-dark); 
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            min-height: 100vh; 
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        /* ORTAK BUZLU CAM EFEKTİ SINIFA BAĞLANDI */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            border-radius: 20px;
+        }
+
+        /* ÜST PROFİL ALANI */
+        .header-profile {
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            margin-top: 10px;
+        }
+
+        .profile-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #eee;
+            border: 2px solid white;
+            margin-right: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .profile-info h2 {
+            font-size: 1.2rem;
+            margin-bottom: 2px;
+        }
+
+        .profile-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* ANA MENÜ KAPSAYICISI */
+        .menu-container {
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* BUTON TASARIMLARI */
+        .menu-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .menu-btn:active {
+            transform: scale(0.97);
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-icon {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+
+        .btn-title {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        /* 1. YENİ OYUN KUR (TAM GENİŞLİK) */
+        .btn-hero {
+            padding: 25px;
+            flex-direction: row;
+            background: rgba(255, 255, 255, 0.6); /* Biraz daha belirgin */
+            border-color: white;
+        }
+
+        .btn-hero .btn-icon {
+            font-size: 2.8rem;
+            margin-bottom: 0;
+            margin-right: 20px;
+        }
+        
+        .btn-hero .btn-title {
+            font-size: 1.4rem;
+        }
+
+        /* 2. DÖRTLÜ IZGARA (GRİD) */
+        .grid-menu {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn-grid-item {
+            padding: 25px 10px;
+        }
+
+        /* 3. HABERLER ALANI (TAM GENİŞLİK) */
+        .btn-banner {
+            padding: 20px;
+            flex-direction: row;
+            justify-content: flex-start;
+        }
+
+        .btn-banner .btn-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0;
+            margin-right: 15px;
+        }
+
+        .badge {
+            background: #e74c3c;
+            color: white;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            margin-left: auto;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-profile glass-panel">
+        <img src="https://via.placeholder.com/50" alt="Profil" class="profile-img" id="user-photo">
+        <div class="profile-info">
+            <h2 id="user-name">Oyuncu_1</h2>
+            <p>Muğla Okeyi Lobisi</p>
+        </div>
+    </div>
+
+    <div class="menu-container">
+        
+        <a href="muglaokeyi.html" class="menu-btn btn-hero glass-panel">
+            <div class="btn-icon">🀄</div>
+            <div class="btn-title">YENİ OYUN KUR</div>
+        </a>
+
+        <div class="grid-menu">
+            <div class="menu-btn btn-grid-item glass-panel" onclick="alert('Yakında: Arkadaş listesi ve çevrimiçi durumları eklenecek.')">
+                <div class="btn-icon">👥</div>
+                <div class="btn-title">Arkadaşlarım</div>
+            </div>
+            
+            <div class="menu-btn btn-grid-item glass-panel" onclick="alert('Yakında: Oynadığın oyunların istatistikleri burada olacak.')">
+                <div class="btn-icon">📊</div>
+                <div class="btn-title">İstatistiklerim</div>
+            </div>
+
+            <div class="menu-btn btn-grid-item glass-panel" onclick="alert('Yakında: Turnuva sistemi aktif edilecek.')">
+                <div class="btn-icon">🏆</div>
+                <div class="btn-title">Turnuva</div>
+            </div>
+
+            <div class="menu-btn btn-grid-item glass-panel" onclick="alert('Yakında: Lige katılım ekranı açılacak.')">
+                <div class="btn-icon">🏅</div>
+                <div class="btn-title">Lig</div>
+            </div>
+        </div>
+
+        <div class="menu-btn btn-banner glass-panel" onclick="alert('SargonStats v1.0 test yayınına başladı!')">
+            <div class="btn-icon">📰</div>
+            <div class="btn-title">Haberler</div>
+            <div class="badge">1 Yeni</div>
+        </div>
+
+    </div>
+
+</body>
+</html>

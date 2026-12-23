@@ -3,12 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-    <title>SargonStats - Menü</title>
+    <title>SargonStats - Ana Menü</title>
     <style>
         :root {
-            --primary: #bb86fc;
-            --text: #ffffff;
+            --primary: #b07d3b; /* Yeni lüks konsepte uygun bronz/altın */
+            --primary-dark: #8c6228;
+            --danger: #b74b4b;
+            --text-light: #ffffff;
             --text-dark: #2c2a29;
+            --surface: rgba(250, 243, 230, 0.85); /* Sıcak krem cam */
         }
 
         * { 
@@ -17,6 +20,7 @@
             padding: 0; 
             font-family: 'Segoe UI', Roboto, Helvetica, sans-serif; 
             user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body { 
@@ -29,140 +33,181 @@
             justify-content: center; 
             align-items: center; 
             overflow: hidden;
+            color: var(--text-dark);
         }
 
-        /* MENÜ KARTI (Buzlu Cam) */
+        /* ANA MENÜ KARTI (Buzlu Cam) */
         .menu-container {
             width: 90%;
             max-width: 400px;
-            background: rgba(255, 255, 255, 0.35);
+            background: var(--surface);
             backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
             border-radius: 24px;
-            padding: 30px;
+            padding: 30px 25px;
             text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(176, 125, 59, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         /* PROFİL BÖLÜMÜ */
         .profile-section {
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             display: flex;
             flex-direction: column;
             align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed rgba(176, 125, 59, 0.4);
         }
 
         .user-photo {
-            width: 80px;
-            height: 80px;
+            width: 85px;
+            height: 85px;
             border-radius: 50%;
-            border: 3px solid white;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            margin-bottom: 15px;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            margin-bottom: 12px;
             background-color: #eee;
+            object-fit: cover;
         }
 
         .user-info {
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 10px;
+            gap: 5px;
         }
 
         .user-name {
             font-size: 1.4rem;
-            font-weight: 600;
+            font-weight: 800;
             color: var(--text-dark);
+            letter-spacing: -0.5px;
         }
 
-        /* ROZETLER İÇİN GEÇİCİ ALAN */
-        .badge-area {
-            display: flex;
-            gap: 5px;
+        .user-title {
+            font-size: 0.85rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+            background: rgba(176, 125, 59, 0.15);
+            padding: 4px 12px;
+            border-radius: 12px;
         }
 
-        .badge-placeholder {
-            width: 20px;
-            height: 20px;
-            background: rgba(44, 42, 41, 0.1);
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.7rem;
-            color: rgba(44, 42, 41, 0.4);
-            border: 1px dashed rgba(44, 42, 41, 0.3);
-        }
-
-        /* OYUN BUTONLARI */
+        /* OYUN VİTRİNİ (LİSTE) */
         .game-list {
             display: flex;
             flex-direction: column;
-            gap: 15px;
-            margin-top: 20px;
+            gap: 12px;
+            margin-top: 10px;
         }
 
         .btn-game {
+            display: flex;
+            justify-content: center;
+            align-items: center;
             width: 100%;
-            background: white;
+            background: #ffffff;
             color: var(--text-dark);
-            padding: 20px;
+            padding: 18px 20px;
             font-size: 1.2rem;
-            font-weight: 700;
+            font-weight: 800;
             border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.9);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 2px solid transparent;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.2s ease;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
         }
 
-        .btn-game:hover {
+        /* Aktif Oyun Butonu */
+        .btn-game.active-game {
+            border-color: var(--primary);
+            color: var(--primary-dark);
+        }
+
+        .btn-game.active-game:hover {
             transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-            background: #f8f8f8;
+            box-shadow: 0 6px 15px rgba(176, 125, 59, 0.2);
         }
 
-        .btn-game:active {
+        .btn-game.active-game:active {
             transform: translateY(0);
+        }
+
+        /* Kilitli / Hazırlık Aşamasındaki Oyunlar */
+        .btn-game.locked {
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0.7;
+            cursor: not-allowed;
+            border: 1px dashed rgba(176, 125, 59, 0.3);
+            justify-content: space-between;
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .badge-soon {
+            background: var(--danger);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 12px;
+            text-transform: none;
+            letter-spacing: 0;
         }
 
         /* ÇIKIŞ BUTONU */
         .btn-logout {
-            margin-top: 30px;
+            margin-top: 25px;
             background: transparent;
             border: none;
-            color: #8b0000;
-            font-weight: 600;
+            color: var(--danger);
+            font-weight: 700;
             cursor: pointer;
             text-decoration: underline;
-            font-size: 0.9rem;
-            opacity: 0.7;
+            font-size: 0.95rem;
+            opacity: 0.8;
+            transition: 0.2s;
+        }
+
+        .btn-logout:hover {
+            opacity: 1;
         }
     </style>
 </head>
 <body>
 
     <div class="menu-container">
+        <!-- Profil Katmanı -->
         <div class="profile-section">
             <img id="user-photo" src="" alt="Profil" class="user-photo">
             <div class="user-info">
                 <span id="user-name" class="user-name">Yükleniyor...</span>
-                <div class="badge-area">
-                    <div class="badge-placeholder" title="Yakında">?</div>
-                </div>
+                <span class="user-title">SargonStats Üyesi</span>
             </div>
         </div>
 
+        <!-- Oyun Vitrini Katmanı -->
         <div class="game-list">
-            <button id="btn-okey" class="btn-game">Muğla Okeyi</button>
-            </div>
+            <!-- Aktif Oyun -->
+            <button id="btn-okey" class="btn-game active-game">Muğla Okeyi</button>
+            
+            <!-- İnşa Aşamasındaki Oyunlar (Modüller) -->
+            <div class="btn-game locked">Dart <span class="badge-soon">Yakında</span></div>
+            <div class="btn-game locked">101 Okey <span class="badge-soon">Yakında</span></div>
+            <div class="btn-game locked">King <span class="badge-soon">Yakında</span></div>
+            <div class="btn-game locked">Tavla <span class="badge-soon">Yakında</span></div>
+        </div>
 
-        <button id="btn-logout" class="btn-logout">Oturumu Kapat</button>
+        <!-- Çıkış Katmanı -->
+        <button id="btn-logout" class="btn-logout">Hesaptan Çıkış Yap</button>
     </div>
 
+    <!-- Firebase Bağlantıları -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.10.0/firebase-app.js";
         import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.10.0/firebase-auth.js";
@@ -184,23 +229,26 @@
             if (user) {
                 // Kullanıcı bilgilerini ekrana yaz
                 document.getElementById('user-name').innerText = user.displayName;
-                document.getElementById('user-photo').src = user.photoURL || 'https://via.placeholder.com/80';
+                // Fotoğraf yoksa varsayılan bir görsel ata
+                document.getElementById('user-photo').src = user.photoURL || 'https://via.placeholder.com/85/b07d3b/ffffff?text=S';
             } else {
-                // Giriş yapmamışsa ana sayfaya gönder
+                // Giriş yapmamışsa ana sayfaya (index.html) geri gönder
                 window.location.href = "index.html";
             }
         });
 
-        // Muğla Okeyi Butonu
+        // Sadece Muğla Okeyi aktif ve yönlendirme yapıyor
         document.getElementById('btn-okey').addEventListener('click', () => {
             window.location.href = "muglaokeyi.html";
         });
 
         // Çıkış İşlemi
         document.getElementById('btn-logout').addEventListener('click', () => {
-            signOut(auth).then(() => {
-                window.location.href = "index.html";
-            });
+            if(confirm("Hesabınızdan çıkış yapmak istediğinize emin misiniz?")) {
+                signOut(auth).then(() => {
+                    window.location.href = "index.html";
+                });
+            }
         });
     </script>
 </body>
